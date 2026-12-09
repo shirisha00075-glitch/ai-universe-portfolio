@@ -1,0 +1,78 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* PREMIUM BLACK & GOLD THEME */
+
+:root {
+  --deep-black: #0B0B0B;
+  --charcoal-black: #242121;
+  --luxury-gold: #C6A15B;
+  --champagne-gold: #E9C98B;
+  --warm-ivory: #E9E2D8;
+  --warm-grey: #807A76;
+  --antique-bronze: #72522C;
+
+  font-family: 'Inter', sans-serif;
+  color: var(--warm-ivory);
+  background: var(--deep-black);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--deep-black);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--deep-black);
+  color: var(--warm-ivory);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  color: var(--deep-black);
+  background: var(--champagne-gold);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--deep-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--luxury-gold);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--champagne-gold);
+}
