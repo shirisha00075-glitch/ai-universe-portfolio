@@ -8,6 +8,8 @@ import {
   BrainCircuit,
   Smartphone,
   Recycle,
+  ExternalLink,
+  GitBranch,
 } from "lucide-react";
 
 const projects = [
@@ -21,6 +23,8 @@ const projects = [
     technologies: ["React", "TypeScript", "Supabase", "AI"],
     icon: Sparkles,
     featured: true,
+    liveDemo: "https://lan-business-suite.shirisha00075.workers.dev",
+    github: "https://github.com/shirisha00075-glitch/lan-business-suite",
   },
   {
     number: "02",
@@ -167,10 +171,38 @@ export default function Projects() {
                       ))}
                     </div>
 
-                    <div className="project-card-bottom">
-                      <span>PERSONAL PROJECT</span>
-                      <ArrowUpRight size={20} />
-                    </div>
+                    {project.liveDemo || project.github ? (
+                      <div className="project-links">
+                        {project.liveDemo && (
+                          <a
+                            href={project.liveDemo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-link"
+                          >
+                            <ExternalLink size={15} />
+                            Live Demo
+                          </a>
+                        )}
+
+                        {project.github && (
+                          <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-link"
+                          >
+                            <GitBranch size={16} />
+                            GitHub
+                          </a>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="project-card-bottom">
+                        <span>PERSONAL PROJECT</span>
+                        <ArrowUpRight size={20} />
+                      </div>
+                    )}
                   </motion.article>
                 );
               })
@@ -434,6 +466,52 @@ export default function Projects() {
         .project-card:hover .project-card-bottom svg {
           transform: translate(4px, -4px);
           color: #E9C98B;
+        }
+
+        .project-links {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 12px;
+          margin-top: auto;
+          padding-top: 25px;
+        }
+
+        .project-link {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 9px;
+          padding: 11px 16px;
+          border: 1px solid rgba(198, 161, 91, .35);
+          border-radius: 3px;
+          color: #E9C98B;
+          background: rgba(198, 161, 91, .06);
+          font-size: 11px;
+          font-weight: 500;
+          letter-spacing: .5px;
+          text-decoration: none;
+          transition:
+            color .3s ease,
+            background .3s ease,
+            border-color .3s ease,
+            transform .3s ease;
+        }
+
+        .project-link:hover {
+          color: #0B0B0B;
+          background: #C6A15B;
+          border-color: #C6A15B;
+          transform: translateY(-2px);
+        }
+
+        .project-link:focus-visible {
+          outline: 2px solid #E9C98B;
+          outline-offset: 4px;
+        }
+
+        .project-link svg {
+          flex-shrink: 0;
         }
 
         .projects-empty {
