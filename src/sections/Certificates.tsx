@@ -1,4 +1,5 @@
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
   Award,
@@ -7,6 +8,8 @@ import {
   ExternalLink,
   GraduationCap,
   ArrowUpRight,
+  CheckCircle2,
+  AlertCircle,
 } from "lucide-react";
 
 const certificates = [
@@ -18,7 +21,7 @@ const certificates = [
       "Learning the foundations of AI agents and how intelligent systems can perform tasks using tools and workflows.",
     icon: BrainCircuit,
     category: "ARTIFICIAL INTELLIGENCE",
-    certificateUrl: "",
+    certificateUrl: "/certificates/hugging-face-ai-agents.jpg.webp",
   },
   {
     number: "02",
@@ -28,11 +31,61 @@ const certificates = [
       "Exploring core artificial intelligence concepts, applications and the role of AI in modern technology.",
     icon: Sparkles,
     category: "AI FUNDAMENTALS",
-    certificateUrl: "",
+    certificateUrl: "/certificates/ibm-ai-fundamentals.pdf",
   },
 ];
 
 export default function Certificates() {
+  const [fileStatus, setFileStatus] = useState<Record<string, boolean | null>>({
+    "01": null,
+    "02": null,
+  });
+
+  useEffect(() => {
+    let active = true;
+
+    const verifyFiles = async () => {
+      const results = await Promise.all(
+        certificates.map(async (certificate) => {
+          try {
+            const response = await fetch(certificate.certificateUrl, {
+              method: "HEAD",
+              cache: "no-cache",
+            });
+
+            return {
+              number: certificate.number,
+              exists: response.ok,
+            };
+          } catch {
+            return {
+              number: certificate.number,
+              exists: false,
+            };
+          }
+        })
+      );
+
+      if (active) {
+        setFileStatus((previous) => {
+          const updated = { ...previous };
+
+          results.forEach((result) => {
+            updated[result.number] = result.exists;
+          });
+
+          return updated;
+        });
+      }
+    };
+
+    verifyFiles();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <section className="certificates-section" id="certificates">
       <div className="certificates-container">
@@ -61,6 +114,7 @@ export default function Certificates() {
         <div className="certificates-grid">
           {certificates.map((certificate, index) => {
             const Icon = certificate.icon;
+            const status = fileStatus[certificate.number];
 
             return (
               <motion.article
@@ -100,23 +154,30 @@ export default function Certificates() {
                   <ExternalLink size={18} />
                 </div>
 
+                <div className="certificate-verification">
+                  {status === true ? (
+                    <>
+                      <CheckCircle2 size={15} />
+                      <span>Certificate file verified</span>
+                    </>
+                  ) : status === false ? (
+                    <>
+                      <AlertCircle size={15} />
+                      <span>Check certificate file location</span>
+                    </>
+                  ) : (
+                    <span>Verifying certificate...</span>
+                  )}
+                </div>
+
                 <a
                   className="certificate-view"
-                  href={certificate.certificateUrl || undefined}
+                  href={certificate.certificateUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-disabled={!certificate.certificateUrl}
-                  onClick={(event) => {
-                    if (!certificate.certificateUrl) {
-                      event.preventDefault();
-                    }
-                  }}
+                  aria-label={`View ${certificate.title} certificate`}
                 >
-                  <span>
-                    {certificate.certificateUrl
-                      ? "View Certificate"
-                      : "Certificate Link Coming Soon"}
-                  </span>
+                  <span>VIEW CERTIFICATE</span>
                   <ArrowUpRight size={17} />
                 </a>
               </motion.article>
@@ -220,7 +281,7 @@ export default function Certificates() {
           position: relative;
           display: flex;
           flex-direction: column;
-          min-height: 430px;
+          min-height: 460px;
           padding: 32px;
           overflow: hidden;
           border: 1px solid rgba(198, 161, 91, .18);
@@ -319,17 +380,31 @@ export default function Certificates() {
           color: #C6A15B;
         }
 
+        .certificate-verification {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          min-height: 20px;
+          margin-top: 15px;
+          color: #C6A15B;
+          font-size: 11px;
+        }
+
         .certificate-view {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          margin-top: 20px;
-          padding: 13px 15px;
-          border: 1px solid rgba(198, 161, 91, .35);
+          width: 100%;
+          margin-top: 12px;
+          padding: 14px 15px;
+          border: 1px solid rgba(198, 161, 91, .5);
           color: #E9C98B;
-          background: rgba(198, 161, 91, .06);
+          background: rgba(198, 161, 91, .08);
           font-size: 12px;
+          font-weight: 600;
+          letter-spacing: 1px;
           text-decoration: none;
+          cursor: pointer;
           transition:
             background .3s ease,
             color .3s ease,
@@ -340,17 +415,6 @@ export default function Certificates() {
           color: #0B0B0B;
           background: #C6A15B;
           border-color: #C6A15B;
-        }
-
-        .certificate-view[aria-disabled="true"] {
-          opacity: .65;
-          cursor: default;
-        }
-
-        .certificate-view[aria-disabled="true"]:hover {
-          color: #E9C98B;
-          background: rgba(198, 161, 91, .06);
-          border-color: rgba(198, 161, 91, .35);
         }
 
         .certificates-note {
@@ -393,7 +457,7 @@ export default function Certificates() {
           }
 
           .certificate-card {
-            min-height: 410px;
+            min-height: 430px;
             padding: 25px;
           }
 
