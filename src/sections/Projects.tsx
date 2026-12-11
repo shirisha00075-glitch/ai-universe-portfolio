@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -16,8 +17,15 @@ const projects = [
     filter: "Web Development",
     title: "Bella Beauty Salon",
     description:
-      "A luxury salon platform featuring online appointment booking, service management, an AI-powered customer assistant and an owner dashboard.",
-    technologies: ["React", "TypeScript", "Supabase", "AI"],
+      "A luxury beauty salon management platform where customers can explore services and book appointments online. Includes an AI-powered customer assistant, service management and a business dashboard to help streamline daily salon operations.",
+    technologies: [
+      "React",
+      "TypeScript",
+      "TanStack Router",
+      "Tailwind CSS",
+      "Supabase",
+      "Gemini AI",
+    ],
     icon: Sparkles,
     featured: true,
     liveDemo: "https://lan-business-suite.shirisha00075.workers.dev",
@@ -40,13 +48,14 @@ const projects = [
     filter: "Web Development",
     title: "VELORA Restaurant Platform",
     description:
-      "A full-stack restaurant platform featuring customer authentication, interactive menus, online ordering, table reservations and an admin dashboard.",
+      "A modern full-stack restaurant platform built for a seamless dining experience. Customers can create accounts, explore interactive food menus, add items to their cart, place orders and reserve tables. Includes an admin dashboard for managing restaurant operations and orders.",
     technologies: [
       "React",
       "TypeScript",
       "Tailwind CSS",
       "Supabase",
       "PostgreSQL",
+      "Cloudflare",
     ],
     icon: Sparkles,
     featured: true,
