@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -6,8 +5,6 @@ import {
   Sparkles,
   Code2,
   BrainCircuit,
-  Smartphone,
-  Recycle,
   ExternalLink,
   GitBranch,
 } from "lucide-react";
@@ -39,25 +36,22 @@ const projects = [
   },
   {
     number: "03",
-    category: "DATABASE · WEB DEVELOPMENT",
-    filter: "Other",
-    title: "Fruits & Vegetables Reuse",
+    category: "FULL-STACK DEVELOPMENT",
+    filter: "Web Development",
+    title: "VELORA Restaurant Platform",
     description:
-      "A project focused on reducing food waste by grading reusable fruits and vegetables into different categories using a database-driven approach.",
-    technologies: ["MongoDB", "Database", "Web Development"],
-    icon: Recycle,
-    featured: false,
-  },
-  {
-    number: "04",
-    category: "ANDROID DEVELOPMENT",
-    filter: "Other",
-    title: "HealthMate App",
-    description:
-      "An Android application concept supporting nutrition-related interactions, including nutritionist uploads and face recognition features.",
-    technologies: ["Kotlin", "XML", "Android"],
-    icon: Smartphone,
-    featured: false,
+      "A full-stack restaurant platform featuring customer authentication, interactive menus, online ordering, table reservations and an admin dashboard.",
+    technologies: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+    ],
+    icon: Sparkles,
+    featured: true,
+    liveDemo: "https://velora-restaurant.shirisha00075.workers.dev/",
+    github: "https://github.com/shirisha00075-glitch/velora-restaurant",
   },
 ];
 
